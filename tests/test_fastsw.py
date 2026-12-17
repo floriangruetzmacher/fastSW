@@ -5,7 +5,7 @@ import pytest
 from fastsw import FastSW
 
 def load_bhi360_samples() -> np.ndarray:
-    header_path = Path(__file__).resolve().parent.parent / "quat_samples.h"
+    header_path = Path(__file__).resolve().parent / "quat_samples.h"
     content = header_path.read_text(encoding="utf-8")
     # Extrahiert alle 4er-Tupel wie { 0.123f, -0.456f, 0.789f, 0.012f }
     rows = re.findall(
