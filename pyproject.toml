@@ -41,6 +41,7 @@ sources = ["python/_fastsw_ext.c", "online_fastSW.c"]
 include-dirs = ["."]
 
 [tool.cibuildwheel]
+skip = ["pp*"]
 test-requires = ["pytest"]
 test-command = "pytest {project}/tests"
 archs = ["auto64"]
