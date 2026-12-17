@@ -37,7 +37,7 @@ where = ["python"]
 [[tool.setuptools.ext-modules]]
 name = "fastsw._fastsw_ext"
 # Pfad zur C-Quelldatei und zum Header-Ordner ggf. an dein Repo anpassen:
-sources = ["python/_fastsw_ext.c", "online_fastsw.c"]
+sources = ["python/_fastsw_ext.c", "online_fastSW.c"]
 include-dirs = ["."]
 
 [tool.cibuildwheel]

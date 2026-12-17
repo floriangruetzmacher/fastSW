@@ -14,7 +14,7 @@
 #define PY_SSIZE_T_CLEAN
 #include <Python.h>
 #include <stdlib.h>
-#include "../online_fastsw.h"  /* Falls dein Header online_fastsw.h heißt, hier anpassen */
+#include "../online_fastSW.h"  /* Falls dein Header online_fastsw.h heißt, hier anpassen */
 
 typedef struct {
     PyObject_HEAD
