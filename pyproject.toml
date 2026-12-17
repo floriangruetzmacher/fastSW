@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastsw"
+version = "0.1.0"
+description = "Efficient Online Piecewise Linear Approximation for multi-dimensional sensor streams"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Florian Grützmacher" }
+]
+maintainers = [
+    { name = "Florian Grützmacher, Institute of Applied Microelectronics and Computer Engineering, University of Rostock" }
+]
+keywords = ["pla", "quaternion", "imu", "motion-capture", "piecewise-linear-approximation", "compression", "sensor", "sliding window"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.urls]
+Homepage = "https://github.com/floriangruetzmacher/fastSW"
+Paper = "https://doi.org/10.3390/s21155180"
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[[tool.setuptools.ext-modules]]
+name = "fastsw._fastsw_ext"
+# Pfad zur C-Quelldatei und zum Header-Ordner ggf. an dein Repo anpassen:
+sources = ["python/_fastsw_ext.c", "online_fastsw.c"]
+include-dirs = ["."]
+
+[tool.cibuildwheel]
+test-requires = ["pytest"]
+test-command = "pytest {project}/tests"
+archs = ["auto64"]
