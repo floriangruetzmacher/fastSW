@@ -1,0 +1,5 @@
+if(CONFIG_FASTSW)
+    zephyr_include_directories(.)
+    zephyr_library()
+    zephyr_library_sources(online_fastSW.c)
+endif()

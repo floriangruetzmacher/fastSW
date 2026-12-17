@@ -1,0 +1,5 @@
+config FASTSW
+    bool "Enable fastSW online piecewise linear approximation library"
+    default y
+    help
+      Enables the fastSW C library for multi-dimensional online time-series compression.

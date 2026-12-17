@@ -1,0 +1,4 @@
+name: fastsw
+build:
+  cmake: .
+  kconfig: Kconfig

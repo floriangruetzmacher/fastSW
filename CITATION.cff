@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite the associated Sensors paper."
+title: "fastSW: Online Piecewise Linear Approximation for Embedded Sensor Streams"
+type: software
+license: BSD-3-Clause
+authors:
+  - family-names: Grützmacher
+    given-names: Florian
+    orcid: "https://orcid.org/0000-0003-0370-222X"
+    affiliation: "University of Rostock, Institute of Applied Microelectronics and Computer Engineering"
+preferred-citation:
+  type: article
+  title: "fastSW: Efficient Piecewise Linear Approximation of Quaternion-Based Orientation Sensor Signals for Motion Capturing with Wearable IMUs"
+  authors:
+    - family-names: Grützmacher
+      given-names: Florian
+      orcid: "https://orcid.org/0000-0003-0370-222X"
+    - family-names: Kempfle
+      given-names: Jochen
+    - family-names: Van Laerhoven
+      given-names: Kristof
+    - family-names: Haubelt
+      given-names: Christian
+  journal: "Sensors"
+  year: 2021
+  volume: 21
+  issue: 15
+  pages: "5180"
+  doi: "10.3390/s21155180"
