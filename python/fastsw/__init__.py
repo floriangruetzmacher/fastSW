@@ -1,3 +1,15 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# Copyright (c) 2020-2026, University of Rostock, Institute of Applied Microelectronics and Computer Engineering
+# Author: Florian Grützmacher (https://orcid.org/0000-0003-0370-222X)
+#
+# Online Piecewise Linear Approximation (fastSW) for multi-dimensional sensor streams.
+#
+# Reference:
+#   Grützmacher, F., Kempfle, J., Van Laerhoven, K., & Haubelt, C. (2021).
+#   fastSW: Efficient Piecewise Linear Approximation of Quaternion-Based Orientation
+#   Sensor Signals for Motion Capturing with Wearable IMUs. Sensors, 21(15), 5180.
+
+from __future__ import annotations
 import numpy as np
 from ._fastsw_ext import FastSW as _CFastSW
 
