@@ -1,6 +1,6 @@
-# fastSW – Online Piecewise Linear Approximation in C
+# fastSW – Online Piecewise Linear Approximation in C & Python
 
-A lightweight, deterministic C99 implementation of the **fastSW** algorithm for real-time compression of multi-dimensional sensor streams on resource-constrained microcontrollers.
+A lightweight, deterministic C99 implementation of the **fastSW** algorithm for real-time compression of multi-dimensional sensor streams on resource-constrained microcontrollers, accompanied by a Python C-extension wrapper.
 
 ## Key Features
 - **Exact Subset of Original Samples:** Unlike regression-based PLA algorithms (such as CPLR (*Grützmacher et al., Sensors 2018*), **fastSW** guarantees that all generated segment points are an exact subset of the original input samples (e.g., preserving unity for orientation quaternions) and avoiding extrapolation artifacts.
@@ -32,15 +32,15 @@ int main(void)
     for (int t = 0; t < num_samples; t++) {
         // First sample (t = 0) initializes the anchor and returns 1.
         // Subsequent samples return 1 whenever a new segment point is created.
-        int status = update_fastSW_nd(&stream, samples[t], t, &out_ts, out_val);
+         int status = update_fastSW_nd(&stream, samples[t], t, &out_ts, out_val);
         if (status == 1) {
-            // Emit or store segment vertex (out_ts, out_val)
+            // Emit or store segment point (out_ts, out_val)
         }
     }
 
     // Flush the final open segment endpoint at the end of a finite stream
     if (fastSW_flush(&stream, &out_ts, out_val) == 1) {
-        // Emit or store final vertex (out_ts, out_val)
+        // Emit or store final segment point (out_ts, out_val)
     }
 
     return 0;
@@ -49,7 +49,7 @@ int main(void)
 
 ## Quick Start (Python)
 
-The Python package wraps the exact same C99 core for bit-identical results between offline evaluation and embedded deployment.
+The Python package wraps the same C99 core for consistent results between offline evaluation in Python and embedded implementation in C.
 
 ### Installation
 ```bash
@@ -88,6 +88,10 @@ if seg_point is not None:
 stream_seg_timestamps = np.array(ts_list, dtype=np.int32)
 stream_seg_values = np.array(val_list, dtype=np.float32)
 ```
+### Python API Overview
+- **`FastSW(threshold, max_len, dim)`:** Initializes an instance (`dim` can be any positive integer; no compile-time limit).
+- **`compress(data, timestamps=None, flush=True)`:** Processes an `(N, dim)` NumPy array in C and returns `(seg_timestamps, seg_values)`. `timestamps` must be a 1D integer array of length `N` (defaults to sample indices `0..N-1`).
+- **`update(sample, timestamp)` / `flush()`:** Processes a single `dim`-sized sample with an integer `timestamp` and returns `(out_ts, out_val)` whenever a new segment point is created, or `None` otherwise.
 
 > **Note on Multi-Sensor Streams:** Always instantiate separate `FastSW` objects for sensor modalities with different physical units and noise floors (e.g., 3D accelerometer, 3D gyroscope, and 4D orientation quaternions) rather than concatenating them into a single high-dimensional vector.
 
