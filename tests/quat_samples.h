@@ -6,7 +6,7 @@
 #define QUAT_DIM 4
 
 /* Liegt direkt im SRAM (.data), z.B. [w, x, y, z] */
-static float bhi360_snippet[][QUAT_DIM] = {
+static float quat_snippet[][QUAT_DIM] = {
     {  0.581364f,  0.500243f,  0.436405f,  0.470451f },
     {  0.581988f,  0.499465f,  0.437068f,  0.469890f },
     {  0.582546f,  0.498697f,  0.437756f,  0.469374f },
@@ -609,6 +609,6 @@ static float bhi360_snippet[][QUAT_DIM] = {
     {  0.611411f,  0.461779f,  0.468379f,  0.439951f }
     };
 
-#define BHI360_SAMPLE_COUNT (sizeof(bhi360_snippet) / sizeof(bhi360_snippet[0]))
+#define QUAT_SAMPLE_COUNT (sizeof(quat_snippet) / sizeof(quat_snippet[0]))
 
 #endif

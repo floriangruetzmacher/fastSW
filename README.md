@@ -61,24 +61,32 @@ pip install fastsw
 import numpy as np
 from fastsw import FastSW
 
-# 1. Batch processing with NumPy arrays (shape: N x dim)
+# Synthetic 4D unit quaternion stream (shape: N x dim)
 quats = np.tile([1.0, 0.0, 0.0, 0.0], (250, 1)).astype(np.float32)
 
+# 1. Batch processing with NumPy arrays
 fsw = FastSW(threshold=0.0001, max_len=100, dim=4)
+# Optional: pass a 1D integer timestamps array of length N via timestamps=...
 seg_timestamps, seg_values = fsw.compress(quats, flush=True)
 
 # 2. Sample-by-sample streaming (mirrors embedded behavior)
 fsw_stream = FastSW(threshold=0.0001, max_len=100, dim=4)
-segments = []
+ts_list, val_list = [], []
 
 for t, sample in enumerate(quats):
-    vertex = fsw_stream.update(sample, t)
-    if vertex is not None:
-        segments.append(vertex)  # (out_ts, out_val)
+    seg_point = fsw_stream.update(sample, t)
+    if seg_point is not None:
+        ts_list.append(seg_point[0])
+        val_list.append(seg_point[1])
 
-vertex = fsw_stream.flush()
-if vertex is not None:
-    segments.append(vertex)
+# Flush the final open segment point at the end of a finite stream (optional)
+seg_point = fsw_stream.flush()
+if seg_point is not None:
+    ts_list.append(seg_point[0])
+    val_list.append(seg_point[1])
+
+stream_seg_timestamps = np.array(ts_list, dtype=np.int32)
+stream_seg_values = np.array(val_list, dtype=np.float32)
 ```
 
 > **Note on Multi-Sensor Streams:** Always instantiate separate `FastSW` objects for sensor modalities with different physical units and noise floors (e.g., 3D accelerometer, 3D gyroscope, and 4D orientation quaternions) rather than concatenating them into a single high-dimensional vector.
