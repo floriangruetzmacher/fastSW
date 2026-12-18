@@ -22,6 +22,8 @@ class FastSW:
 
     def update(self, sample, timestamp: int):
         """Process a single sample. Returns (out_ts, out_val) or None."""
+        if not isinstance(timestamp, (int, np.integer)) or isinstance(timestamp, bool):
+            raise TypeError("timestamp must be an integer")
         return self._core.update(sample, int(timestamp))
 
     def flush(self):
@@ -40,7 +42,10 @@ class FastSW:
         if timestamps is None:
             ts = np.arange(arr.shape[0], dtype=np.int32)
         else:
-            ts = np.ascontiguousarray(timestamps, dtype=np.int32)
+            ts_arr = np.asarray(timestamps)
+            if not np.issubdtype(ts_arr.dtype, np.integer):
+                raise TypeError("timestamps must be an integer array (e.g. sample indices or integer ticks)")
+            ts = np.ascontiguousarray(ts_arr, dtype=np.int32)
             if ts.shape != (arr.shape[0],):
                 raise ValueError("timestamps must have length N")
 

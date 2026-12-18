@@ -9,7 +9,7 @@ A lightweight, deterministic C99 implementation of the **fastSW** algorithm for 
 - **Zero Dynamic Allocation:** No `malloc`/`free` calls; state remains inside a compact, self-contained `fastSW_handle` struct.
 - **Multi-Stream & Multi-Dimensional:** Run multiple independent sensor streams in parallel (1D scalars, 3D accelerometer/gyroscope vectors, or 4D orientation quaternions). Customizable via `FASTSW_MAX_DIM` (default: `4`).
 
-## Quick Start
+## Quick Start (C)
 
 ```c
 #include <stdio.h>
@@ -47,8 +47,58 @@ int main(void)
 }
 ```
 
-## Integration
+## Quick Start (Python)
+
+The Python package wraps the exact same C99 core for bit-identical results between offline evaluation and embedded deployment.
+
+### Installation
+```bash
+pip install fastsw
+```
+
+### Usage (Batch & Streaming)
+```python
+import numpy as np
+from fastsw import FastSW
+
+# 1. Batch processing with NumPy arrays (shape: N x dim)
+quats = np.tile([1.0, 0.0, 0.0, 0.0], (250, 1)).astype(np.float32)
+
+fsw = FastSW(threshold=0.0001, max_len=100, dim=4)
+seg_timestamps, seg_values = fsw.compress(quats, flush=True)
+
+# 2. Sample-by-sample streaming (mirrors embedded behavior)
+fsw_stream = FastSW(threshold=0.0001, max_len=100, dim=4)
+segments = []
+
+for t, sample in enumerate(quats):
+    vertex = fsw_stream.update(sample, t)
+    if vertex is not None:
+        segments.append(vertex)  # (out_ts, out_val)
+
+vertex = fsw_stream.flush()
+if vertex is not None:
+    segments.append(vertex)
+```
+
+> **Note on Multi-Sensor Streams:** Always instantiate separate `FastSW` objects for sensor modalities with different physical units and noise floors (e.g., 3D accelerometer, 3D gyroscope, and 4D orientation quaternions) rather than concatenating them into a single high-dimensional vector.
+
+## Integration (C / Embedded)
 Simply copy `online_fastSW.h` and `online_fastSW.c` into your C/C++ project. If you need more than 4 dimensions in a single stream, define `FASTSW_MAX_DIM` before including the header or via compiler flag (`-DFASTSW_MAX_DIM=6`). Conversely, for maximum memory efficiency when processing lower-dimensional streams (such as 1D scalars or 3D vectors), you can reduce `FASTSW_MAX_DIM` (e.g., `-DFASTSW_MAX_DIM=1` or `-DFASTSW_MAX_DIM=3`) to keep the state stored inside `fastSW_handle` as small as possible.
+
+### Zephyr RTOS / nRF Connect SDK (CMake `FetchContent`)
+Add the following lines to your application's `CMakeLists.txt` **before** `find_package(Zephyr ...)`:
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(
+    fastsw
+    GIT_REPOSITORY https://github.com
+    GIT_TAG        v1.0.0
+)
+FetchContent_MakeAvailable(fastsw)
+list(APPEND ZEPHYR_EXTRA_MODULES \${fastsw_SOURCE_DIR})
+```
 
 <!--
 ## Related Algorithms
