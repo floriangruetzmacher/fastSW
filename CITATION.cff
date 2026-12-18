@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software in your research, please cite the associated Sensors paper."
-title: "fastSW: Online Piecewise Linear Approximation for Embedded Sensor Streams"
+title: "fastSW – Online Piecewise Linear Approximation in C & Python"
 type: software
 license: BSD-3-Clause
 authors:

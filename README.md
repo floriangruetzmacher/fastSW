@@ -1,4 +1,5 @@
 # fastSW – Online Piecewise Linear Approximation in C & Python
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25390944.svg)](https://doi.org/10.5281/zenodo.25390944)
 
 A lightweight, deterministic C99 implementation of the **fastSW** algorithm for real-time compression of multi-dimensional sensor streams on resource-constrained microcontrollers, accompanied by a Python C-extension wrapper.
 

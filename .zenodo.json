@@ -1,0 +1,29 @@
+{
+  "title": "fastSW – Online Piecewise Linear Approximation in C & Python",
+  "upload_type": "software",
+  "license": "BSD-3-Clause",
+  "notes": "If you use this software in your research, please cite the associated Sensors paper:\n\nGrützmacher, F.; Kempfle, J.; Van Laerhoven, K.; Haubelt, C. fastSW: Efficient Piecewise Linear Approximation of Quaternion-Based Orientation Sensor Signals for Motion Capturing with Wearable IMUs. Sensors 2021, 21(15), 5180. https://doi.org/10.3390/s21155180",
+  "creators": [
+    {
+      "name": "Grützmacher, Florian",
+      "affiliation": "University of Rostock, Institute of Applied Microelectronics and Computer Engineering",
+      "orcid": "0000-0003-0370-222X"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.3390/s21155180",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "keywords": [
+    "piecewise linear approximation",
+    "quaternion",
+    "IMU",
+    "motion capture",
+    "embedded C",
+    "Python"
+  ]
+}
