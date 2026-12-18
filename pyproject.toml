@@ -49,3 +49,4 @@ test-command = "pytest {project}/tests"
 archs = ["auto64"]
 
 [tool.setuptools_scm]
+fallback_version = "0.1.0"
