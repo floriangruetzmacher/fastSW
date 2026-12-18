@@ -4,10 +4,19 @@ import numpy as np
 import pytest
 from fastsw import FastSW
 
-def load_bhi360_samples() -> np.ndarray:
+EXPECTED_INDICES = np.array([
+    0, 16, 26, 34, 40, 48, 54, 60, 65, 69, 74, 79, 83, 87, 90, 93, 97, 101,
+    105, 109, 114, 117, 120, 123, 126, 129, 132, 135, 144, 149, 158, 164, 170,
+    181, 201, 212, 222, 230, 237, 243, 249, 253, 258, 263, 267, 271, 274, 277,
+    280, 284, 288, 292, 297, 302, 305, 308, 311, 314, 317, 320, 324, 330, 335,
+    344, 349, 356, 365, 375, 390, 400, 411, 420, 427, 433, 439, 443, 448, 454,
+    458, 462, 465, 468, 471, 475, 479, 483, 487, 492, 495, 498, 501, 504, 507,
+    510, 514, 522, 530, 535, 542, 549, 560, 570, 581, 588, 595, 599
+], dtype=np.int32)
+
+def load_test_samples() -> np.ndarray:
     header_path = Path(__file__).resolve().parent / "quat_samples.h"
     content = header_path.read_text(encoding="utf-8")
-    # Extrahiert alle 4er-Tupel wie { 0.123f, -0.456f, 0.789f, 0.012f }
     rows = re.findall(
         r"\{\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)f?\s*,"
         r"\s*([+-]?\d*\.?\d+(?:[eE][+-]?\d+)?)f?\s*,"
@@ -18,21 +27,20 @@ def load_bhi360_samples() -> np.ndarray:
     assert len(rows) > 0, "No quaternion samples found in quat_samples.h!"
     return np.array(rows, dtype=np.float32)
 
-def test_bhi360_stream_compression():
-    quats = load_bhi360_samples()
-    # Exakt die Parameter aus deinem nRF-Benchmark:
+
+def test_stream_compression():
+    quats = load_test_samples()
     fsw = FastSW(threshold=0.00001, max_len=100, dim=4)
 
     indices, values = fsw.compress(quats, flush=True)
 
-    assert len(indices) > 0
-    assert len(indices) <= len(quats)
+    np.testing.assert_array_equal(indices, EXPECTED_INDICES)
     assert values.shape == (len(indices), 4)
-    # Prüfen, ob die ausgegebenen Segmentpunkte echte Originalsamples sind (POS-Eigenschaft)
     np.testing.assert_allclose(values, quats[indices], atol=1e-6)
 
-def test_streaming_matches_batch_on_bhi360():
-    quats = load_bhi360_samples()
+
+def test_streaming_matches_batch():
+    quats = load_test_samples()
 
     fsw_batch = FastSW(threshold=0.00001, max_len=100, dim=4)
     b_idx, b_val = fsw_batch.compress(quats, flush=True)
