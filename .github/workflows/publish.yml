@@ -62,8 +62,6 @@ jobs:
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          # TODO: Nach Probelauf auf TestPyPI nächste Zeile entfernen!
-          repository-url: https://test.pypi.org/legacy/
           password: ${{ secrets.PYPI_API_TOKEN }}
 
       - name: Create GitHub Release
